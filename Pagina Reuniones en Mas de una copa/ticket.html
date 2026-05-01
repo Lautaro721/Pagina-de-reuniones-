@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Resumen de tu reserva</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- CSS del ticket -->
+    <link rel="stylesheet" href="ticket.css">
+
+    <link rel="icon" type="image/png" href="imagenes/Logobarcito.png">
+</head>
+<body>
+
+<div class="ticket-container">
+
+    <h1>🎟️ Comprobante de reserva</h1>
+
+    <div class="ticket-box">
+        <p><strong>Fecha:</strong> <span id="tDate"></span></p>
+        <p><strong>Horario:</strong> <span id="tTime"></span></p>
+        <p><strong>Nombre:</strong> <span id="tName"></span></p>
+        <p><strong>WhatsApp:</strong> <span id="tPhone"></span></p>
+
+        <hr>
+
+        <p class="price">
+            Seña a pagar: <strong>$110.000</strong>
+        </p>
+    </div>
+
+   <div class="ticket-actions">
+    <!-- Botón para volver y editar -->
+    <a href="reservar.html" class="btn secondary">❌ Volver y editar</a>
+
+    <!-- Botón de Mercado Pago -->
+    <a href="https:mpago.la/2BiK1Mj" target="_blank" class="btn primary">
+        💳 Pagar seña con Mercado Pago
+    </a>
+</div>
+
+</div>
+
+<script src="ticket.js"></script>
+</body>
+</html>

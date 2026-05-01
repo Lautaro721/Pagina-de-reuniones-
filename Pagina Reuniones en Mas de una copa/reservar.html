@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>  
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="reservar.css">
+    <link rel="icon" type="image/png" href="imagenes/Logobarcito.png">  
+    <title>Reserva tu Salón en MASDEUNACOPA</title>
+</head>
+<body>
+<div class="container">
+
+    <h1>Elegí la fecha de tu evento</h1>
+
+    <!-- CALENDARIO -->
+    <div class="calendar">
+        <div class="calendar-header">
+            <button id="prevMonth">◀</button>
+            <h2 id="monthYear"></h2>
+            <button id="nextMonth">▶</button>
+        </div>
+
+        <div class="calendar-weekdays">
+            <span>Dom</span>
+            <span>Lun</span>
+            <span>Mar</span>
+            <span>Mié</span>
+            <span>Jue</span>
+            <span>Vie</span>
+            <span>Sáb</span>
+        </div>
+
+        <div class="calendar-days" id="calendarDays"></div>
+    </div>
+
+    <!-- FORMULARIO -->
+    <form id="reservationForm" class="hidden" method="POST" action="guardar_reserva.php">
+        <h2>Datos de la reserva</h2>
+
+        <p><strong>Fecha seleccionada:</strong> <span id="selectedDate"></span></p>
+        <input type="hidden" name="fecha" id="selectedDateInput">
+
+        <input type="text" id="fullName" name="nombre" placeholder="Nombre y apellido" required>
+        <input type="tel" id="whatsapp" name="whatsapp" placeholder="WhatsApp" required>
+        
+        <!-- HORARIOS -->
+        <div class="schedule">
+            <h3>Horario del evento</h3>
+
+            <label class="schedule-option">
+                <input type="radio" name="horario" value="Día 10 a 18" required>
+                ☀️ Día — 10:00 a 18:00
+            </label>
+
+            <label class="schedule-option">
+                <input type="radio" name="horario" value="Día 12 a 20">
+                ☀️ Día — 12:00 a 20:00
+            </label>
+
+            <label class="schedule-option">
+                <input type="radio" name="horario" value="Noche 20 a 04">
+                🌙 Noche — 20:00 a 04:00
+            </label>
+
+            <label class="schedule-option">
+                <input type="radio" name="horario" value="Noche 21 a 05">
+                🌙 Noche — 21:00 a 05:00
+            </label>
+
+            <p class="custom-schedule">
+                ¿Necesitás un horario especial?
+                <a href="https://wa.me/5491156345045" target="_blank">
+                    Consultanos por WhatsApp
+                </a>
+            </p>
+        </div>
+
+        <button type="submit">Continuar</button>
+    </form>
+
+</div>
+
+<script src="reservar.js"></script>
+</body>
+</html>

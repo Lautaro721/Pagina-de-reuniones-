@@ -1,0 +1,297 @@
+/* ==============================
+   RESET Y BASE
+============================== */
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+}
+
+/* ==============================
+   CONTENIDO PRINCIPAL
+============================== */
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+}
+
+/* ==============================
+   FONDO ANIMADO
+============================== */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+
+    background-image: url('imagenes/wmremove-transformed.jpeg');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+
+    opacity: 0.15;
+    animation: fadeInBackground 9s ease forwards;
+
+    z-index: -1;
+}
+
+@keyframes fadeInBackground {
+    30% { opacity: 1; }
+    100% { opacity: 1; }
+}
+
+/* ==============================
+   HEADER
+============================== */
+.header {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding-top: 40px;
+    gap: 16px;
+}
+
+.logo {
+    width: 180px;
+    max-width: 70%;
+    margin-bottom: 16px;
+    filter: drop-shadow(0 4px 12px rgba(0,0,0,0.6));
+}
+
+.titulo {
+    color: white;
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    text-shadow: 0 3px 10px rgba(0,0,0,0.7);
+    line-height: 1.2;
+}
+
+/* ==============================
+   BOTONES
+============================== */
+.botones {
+    margin-top: 30px;
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 22px;
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+.btn.reservar {
+    background: white;
+    color: #111;
+}
+
+.btn.whatsapp {
+    background: #25D366;
+    color: white;
+}
+
+.icono {
+    width: 24px;
+    height: auto;
+}
+
+/* ==============================
+   FOOTER
+============================== */
+.footer {
+    background: rgba(0,0,0,0.75);
+    color: white;
+    padding: 40px 20px 20px;
+    margin-top: 60px;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    align-items: start;
+}
+
+.footer-section {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.footer-section h3 {
+    margin-bottom: 12px;
+}
+
+.footer a {
+    color: #eaeaea;
+    text-decoration: none;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.whatsapp-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #eaeaea;
+    text-decoration: none;
+}
+
+.whatsapp-icon {
+    width: 40px;
+    height: 40px;
+}
+
+/* INSTAGRAM QR */
+.instagram-qr-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    text-align: center;
+}
+
+.instagram-qr-link:hover .qr {
+    transform: scale(1.05);
+    opacity: 0.9;
+}
+
+.qr {
+    width: 90px;
+    margin-top: 10px;
+    border-radius: 6px;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.qr-text {
+    font-size: 0.8rem;
+    opacity: 0.8;
+    margin-top: 4px;
+}
+
+/* MAPA + HORARIOS */
+.footer-location {
+    display: flex;
+    flex-direction: row;
+    gap: 30px;
+    align-items: flex-start;
+}
+.location-map {
+    flex: 1.4;
+    min-width: 300px;
+}
+
+.location-hours {
+    flex: 1;
+    min-width: 260px;
+}
+
+.location-hours p {
+    line-height: 1.5;
+    margin-bottom: 8px;
+    white-space: normal;
+    word-break: normal;
+}
+
+/* MAPA */
+.map {
+    width: 100%;
+    height: 260px;
+    border-radius: 10px;
+    border: none;
+}
+
+/* COPYRIGHT */
+.footer-bottom {
+    margin-top: 40px;
+    text-align: center;
+    font-size: 0.85rem;
+    opacity: 0.7;
+}
+
+/* ==============================
+   RESPONSIVE
+============================== */
+@media (max-width: 1024px) {
+    .logo {
+        width: 150px;
+    }
+}
+
+@media (max-width: 768px) {
+    .logo {
+        width: 120px;
+    }
+
+    .titulo {
+        font-size: clamp(1.4rem, 5vw, 2rem);
+    }
+
+    .btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+    .footer-location {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .location-map,
+    .location-hours {
+        width: 100%;
+        min-width: 100%;
+    }
+
+    .qr {
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+@media (max-width: 480px) {
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+}
+
+/* ACCESIBILIDAD */
+@media (prefers-reduced-motion: reduce) {
+    body::before {
+        animation: none;
+        opacity: 1;
+    }
+}

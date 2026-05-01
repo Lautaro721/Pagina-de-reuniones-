@@ -1,0 +1,234 @@
+/* ==============================
+   RESET Y BOX-SIZING
+============================== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ==============================
+   BODY PRINCIPAL
+============================== */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+}
+
+/* ==============================
+   CONTENIDO PRINCIPAL
+============================== */
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    max-width: 420px;
+    width: 100%;
+    padding: 20px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: white;
+}
+
+/* ==============================
+   FONDO ANIMADO
+============================== */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: url('imagenes/wmremove-transformed.jpeg');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    opacity: 0.15;
+    animation: fadeInBackground 9s ease forwards;
+    z-index: -1;
+}
+
+@keyframes fadeInBackground {
+    30% { opacity: 1; }
+    100% { opacity: 1; }
+}
+
+/* ==============================
+   CALENDARIO
+============================== */
+.calendar {
+    background: rgba(255, 255, 255, 0.7);
+    padding: 15px;
+    border-radius: 12px;
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.calendar-header button {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+.calendar-weekdays,
+.calendar-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    margin-top: 10px;
+}
+
+.calendar-weekdays span {
+    font-size: 0.8rem;
+    opacity: 0.7;
+}
+
+.day {
+    padding: 10px;
+    margin: 4px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.day.available {
+    background: #1f8f4a;
+}
+
+.day.unavailable {
+    background: #8f1f1f;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.day.selected {
+    background: #2c6cff;
+}
+
+/* ==============================
+   FORMULARIO
+============================== */
+form {
+    width: 100%;
+    margin-top: 25px;
+    background: rgba(255, 255, 255, 0.7);
+    padding: 15px;
+    border-radius: 12px;
+}
+
+form > * {
+    width: 100%;
+}
+
+form input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 12px;
+    border-radius: 6px;
+    border: none;
+}
+
+form button {
+    width: 100%;
+    padding: 12px;
+    background: #25D366;
+    color: black;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.hidden {
+    display: none;
+}
+
+/* ==============================
+   HORARIOS
+============================== */
+.schedule {
+    margin-top: 20px;
+    width: 100%;
+}
+
+.schedule h3 {
+    margin-bottom: 12px;
+    text-align: left;
+}
+
+.schedule-option {
+    display: grid;
+    grid-template-columns: 24px 1fr;
+    align-items: center;
+    background: rgba(255,255,255,0.85);
+    padding: 12px 14px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    width: 100%;
+}
+
+.schedule-option input {
+    margin: 0;
+    transform: scale(1.2);
+}
+
+.custom-schedule {
+    margin-top: 12px;
+    font-size: 0.95rem;
+    text-align: left;
+}
+
+.custom-schedule a {
+    color: #25D366;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* ==============================
+   DESKTOP / RESPONSIVE
+============================== */
+@media (min-width: 1024px) {
+    .container {
+        max-width: 900px;
+    }
+
+    .calendar {
+        padding: 25px;
+    }
+
+    .calendar-weekdays span,
+    .day {
+        font-size: 1.1rem;
+    }
+
+    .day {
+        padding: 18px;
+    }
+
+    form {
+        width: 100%;
+    }
+}
